@@ -1,0 +1,13 @@
+[project]
+name = "stock-advisor"
+version = "0.1.0"
+description = "Stock Advisor: Foundry hosted agent instrumented with OpenTelemetry for Dynatrace."
+requires-python = ">=3.13"
+dependencies = [
+    "agent-framework-foundry",
+    "agent-framework-foundry-hosting>=1.0.0b260813",
+    "python-dotenv",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]

@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-caller
+  namespace: agent-demo
+  labels: { app: agent-caller }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: agent-caller } }
+  template:
+    metadata:
+      labels: { app: agent-caller, azure.workload.identity/use: "true" }
+    spec:
+      serviceAccountName: agent-caller
+      containers:
+        - name: agent-caller
+          image: ${ACR_NAME}.azurecr.io/agent-caller:${IMAGE_TAG}
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: AZURE_AI_PROJECT_ENDPOINT, value: "${AZURE_AI_PROJECT_ENDPOINT}" }
+            - { name: AGENT_NAME, value: "stock-advisor" }
+            - { name: AGENT_API_VERSION, value: "v1" }
+            - { name: DT_RELEASE_PRODUCT, value: "agent-demo" }
+          readinessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 10 }
+          livenessProbe: { httpGet: { path: /healthz, port: 8080 }, periodSeconds: 20, timeoutSeconds: 5, failureThreshold: 6 }
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { memory: 512Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-caller
+  namespace: agent-demo
+spec:
+  selector: { app: agent-caller }
+  ports: [{ port: 80, targetPort: 8080 }]

@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-loadgen
+  namespace: agent-demo
+  labels: { app: agent-loadgen }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: agent-loadgen } }
+  template:
+    metadata:
+      labels: { app: agent-loadgen }
+    spec:
+      containers:
+        - name: agent-loadgen
+          image: ${ACR_NAME}.azurecr.io/agent-caller:${IMAGE_TAG}
+          command: ["node", "src/loadgen.js"]
+          env:
+            - { name: CALLER_URL, value: "http://agent-caller.agent-demo.svc/ask" }
+            - { name: INTERVAL_MS, value: "6000" }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { memory: 256Mi }

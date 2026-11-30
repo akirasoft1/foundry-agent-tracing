@@ -1,0 +1,13 @@
+<section id="one-trace" class="dark">
+<h2>One request, one trace</h2>
+<div class="col" style="gap:16px">
+<p class="bar" style="background:#2F6F9F;width:1600px">POST /ask · calling service · OneAgent</p>
+<p class="bar" style="background:#3D6785;width:1500px;margin-left:60px">POST …/responses · outbound call to Foundry</p>
+<p class="bar" style="background:#0B6E69;width:1080px;margin-left:420px">invoke_agent · Foundry hosted agent · OTLP</p>
+<p class="bar" style="background:#7A5312;width:420px;margin-left:480px">chat gpt-5-mini</p>
+<p class="bar" style="background:#5E4A8C;width:330px;margin-left:910px">execute_tool get_quote</p>
+<p class="bar" style="background:#7A5312;width:260px;margin-left:1220px">chat gpt-5-mini</p>
+</div>
+<p class="gap">Trace context sent by the caller is continued inside the agent. The gap before invoke_agent is a Foundry step that isn’t exported.</p>
+<p class="small">Illustrative layout, not to scale.</p>
+</section>

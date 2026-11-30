@@ -1,0 +1,7 @@
+.env
+agent/azure.yaml
+.azure/
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/

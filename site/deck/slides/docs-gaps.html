@@ -1,0 +1,12 @@
+<section id="docs-gaps" class="alt">
+<h2>Five things we found while building it</h2>
+<table style="width:1664px">
+<tr><th style="width:40%">What happened</th><th style="width:60%">What to do</th></tr>
+<tr><td>Agent spans didn’t appear</td><td>Set ENABLE_INSTRUMENTATION to true</td></tr>
+<tr><td>azd rejected the documented secret placeholder</td><td>Escape it as $${{…}}</td></tr>
+<tr><td>Dynatrace rejected every metric batch</td><td>Set metrics temporality to delta</td></tr>
+<tr><td>A failed agent run returned HTTP 200</td><td>Check the status field in the response body</td></tr>
+<tr><td>Prompt text was exported with sensitive data off</td><td>Keep real data out of prompts until you’ve tested it</td></tr>
+</table>
+<p class="small gap">Observed in November 2026 with azd 1.37.3 and Foundry agents extension 1.1.0. Versions move quickly, so retest.</p>
+</section>

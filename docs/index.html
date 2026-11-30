@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trace a Foundry agent, then break it</title>
+<style>
+:root { --bg:#F6F7F4; --ink:#101B2D; --text:#33415A; --line:#CBD5D8; --accent:#0B6E69; --code:#E7ECEC; }
+@media (prefers-color-scheme: dark) { :root { --bg:#101B2D; --ink:#F2F5F3; --text:#C9D6DF; --line:#324563; --accent:#5FD3C8; --code:#1B2A42; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 system-ui, sans-serif; }
+main { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+h1,h2,h3 { color:var(--ink); line-height:1.2; } h1 { font-size:2.3rem; } h2 { margin-top:3rem; border-top:1px solid var(--line); padding-top:1.5rem; }
+a { color:var(--accent); } nav { border-left:3px solid var(--accent); padding-left:16px; } nav ul { list-style:none; padding:0; }
+pre { background:var(--code); padding:16px; border-radius:8px; overflow-x:auto; font-size:14px; } code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.9em; } pre code { padding:0; }
+.table { overflow-x:auto; } table { border-collapse:collapse; width:100%; } th,td { border-bottom:1px solid var(--line); padding:8px 12px; text-align:left; vertical-align:top; } th { color:var(--ink); }
+</style>
+</head>
+<body><main><nav aria-label="Contents"><div class="toc">
+<ul>
+<li><a href="#trace-a-foundry-agent-then-break-it">Trace a Foundry agent, then break it</a><ul>
+<li><a href="#before-you-start">Before you start</a></li>
+<li><a href="#part-1-deploy-a-traced-agent">Part 1: Deploy a traced agent</a></li>
+<li><a href="#part-2-call-it-from-aks">Part 2: Call it from AKS</a></li>
+<li><a href="#part-3-verify-and-alert">Part 3: Verify and alert</a></li>
+<li><a href="#part-4-stage-the-fault">Part 4: Stage the fault</a></li>
+<li><a href="#part-5-add-azure-sre-agent">Part 5: Add Azure SRE Agent</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#clean-up">Clean up</a></li>
+<li><a href="#further-reading">Further reading</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav><h1 id="trace-a-foundry-agent-then-break-it">Trace a Foundry agent, then break it</h1>
+<p>Build a Microsoft Foundry hosted agent, trace it end to end in Dynatrace, block its network path on purpose, and investigate what changed. <a href="slides/">View the slides</a>.</p>
+<p>Parts 1 to 3 work without Azure SRE Agent. Use a disposable environment that you own: the fault blocks real traffic.</p>
+<h2 id="before-you-start">Before you start</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An Azure subscription where you can create resources and assign roles</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>A Dynatrace SaaS environment and permission to create a platform token</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>An AKS cluster with the Dynatrace Operator, OneAgent, OIDC issuer and workload identity</td>
+<td>Parts 2 to 5</td>
+</tr>
+<tr>
+<td>bash 4+, Azure CLI, <code>kubectl</code>, <code>envsubst</code>, Python 3 and <a href="https://docs.astral.sh/uv/">uv</a></td>
+<td>Scripts</td>
+</tr>
+<tr>
+<td><code>azd</code> with the <code>azure.ai.agents</code> extension</td>
+<td>Part 1</td>
+</tr>
+<tr>
+<td>Azure SRE Agent</td>
+<td>Part 5, optional</td>
+</tr>
+</tbody>
+</table></div>
+<p>On Windows, use WSL. macOS ships an older bash, so install a current one.</p>
+<p><strong>Safety and cost</strong></p>
+<ul>
+<li>Part 4 blocks HTTPS from a whole subnet to addresses that other Azure AI services in the region can share.</li>
+<li>Use synthetic prompts. In our tests, prompt and response text reached Dynatrace with sensitive-data capture off.</li>
+<li>Our load, about 17 requests a minute, cost roughly $15 to $40 a day for the model alone. Scale it to zero when you finish.</li>
+</ul>
+<p>Tested in parts in November 2026 with <code>azd</code> 1.37.3 and agents extension 1.1.0. Check current documentation if a command differs.</p>
+<h2 id="part-1-deploy-a-traced-agent">Part 1: Deploy a traced agent</h2>
+<pre><code class="language-bash">git clone https://github.com/akirasoft1/foundry-agent-tracing
+cd foundry-agent-tracing
+cp .env.example .env
+az login
+azd extension install azure.ai.agents
+azd config set auth.useAzCliAuth true
+</code></pre>
+<p>Create a Dynatrace <strong>platform token</strong> with <code>openpipeline:traces:ingest</code>, <code>openpipeline:logs:ingest</code> and <code>openpipeline:metrics:ingest</code>. Edit <code>.env</code> to add it, your environment ID, subscription and cluster. Never commit <code>.env</code>.</p>
+<pre><code class="language-bash">infra/01-foundry.sh               # resource group, Foundry project, model
+infra/02-dynatrace-connection.sh  # checks the token, stores it in Foundry
+infra/03-deploy-agent.sh          # deploys the agent
+uv run --with httpx --with azure-identity --with python-dotenv scripts/ask.py &quot;What is ETRD trading at?&quot;
+</code></pre>
+<p>The agent is in <code>agent/</code>. Its three tools return made-up, repeatable data. The telemetry is all in <code>agent/azure.yaml.tmpl</code>:</p>
+<pre><code class="language-yaml">ENABLE_INSTRUMENTATION: 'true'
+OTEL_EXPORTER_OTLP_ENDPOINT: https://&lt;env-id&gt;.live.dynatrace.com/api/v2/otlp
+OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE: delta
+OTEL_EXPORTER_OTLP_HEADERS: $${{connections.dt-otlp.credentials.otlp_headers}}
+</code></pre>
+<p>The double <code>$$</code> is deliberate: <code>azd</code> rejected the documented single-dollar form.</p>
+<h2 id="part-2-call-it-from-aks">Part 2: Call it from AKS</h2>
+<pre><code class="language-bash">infra/04-caller-identity.sh  # registry attached to your cluster, workload identity
+infra/05-deploy-caller.sh    # builds and deploys the caller and load generator
+</code></pre>
+<p>These change your cluster: they attach a registry and create namespace <code>agent-demo</code>, which OneAgent must monitor.</p>
+<p>The caller (<code>caller/src/app.js</code>) shows four things worth copying:</p>
+<ol>
+<li>It uses workload identity, with no stored secret.</li>
+<li>It sends <code>store: false</code>, avoiding a storage write that caused intermittent 500s for us.</li>
+<li>It treats any <code>status</code> other than <code>completed</code> as a failure, because a failed run can return HTTP 200.</li>
+<li>It times out after 110 seconds with a 504, and logs Azure request IDs but never the token.</li>
+</ol>
+<h2 id="part-3-verify-and-alert">Part 3: Verify and alert</h2>
+<p>Run this in a Dynatrace notebook:</p>
+<pre><code>fetch spans, from:now()-1h
+| filter dt.service.name == &quot;stock-advisor&quot;
+| summarize count(), by:{span.kind}
+</code></pre>
+<p>Then open a trace for <code>agent-caller</code>. The caller, <code>invoke_agent</code>, <code>chat</code> and <code>execute_tool</code> spans should share a trace ID. A gap before <code>invoke_agent</code> is normal.</p>
+<p>We saw only <code>internal</code> spans from the agent, so Dynatrace had no request metrics for it. Alert on the caller. Our thresholds are in <code>dynatrace/anomaly-detection-caller.json</code> (schema <code>builtin:anomaly-detection.services</code>): failure rate 10%, response time 25 seconds, slowest 10% 36 seconds, at least 5 requests a minute. Set the response times from your own baseline. They apply per endpoint.</p>
+<h2 id="part-4-stage-the-fault">Part 4: Stage the fault</h2>
+<pre><code class="language-bash">fault/fault.sh status
+I_OWN_THIS_CLUSTER=yes fault/fault.sh break
+fault/fault.sh restore
+</code></pre>
+<p><code>break</code> adds one outbound deny rule to the node subnet's network security group (NSG). If the script can't pick a single NSG, set <code>NSG_RG</code> and <code>NSG_NAME</code> in <code>.env</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>After <code>break</code></th>
+<th>What we saw</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under 30 seconds</td>
+<td>New connections time out</td>
+</tr>
+<tr>
+<td>About 2 minutes</td>
+<td>First 504s</td>
+</tr>
+<tr>
+<td>4 to 11 minutes</td>
+<td>Dynatrace problems visible: "Failure rate increase", "Response time degradation" or both</td>
+</tr>
+<tr>
+<td>Throughout</td>
+<td>Dynatrace data kept arriving</td>
+</tr>
+<tr>
+<td>After <code>restore</code></td>
+<td>Calls work at once; problems close within minutes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Failed traces have no <code>invoke_agent</code> span, because the request never reaches the agent. The root cause Dynatrace named for us was "Requests to public networks". Look in the NSG rules and the Azure Activity Log for the change.</p>
+<h2 id="part-5-add-azure-sre-agent">Part 5: Add Azure SRE Agent</h2>
+<ol>
+<li>Create an agent that covers the cluster and its node resource group, in <strong>review</strong> mode.</li>
+<li>Give its identity read access, plus <strong>Network Contributor on the one NSG only</strong>.</li>
+<li>Make sure the approver holds <strong>SRE Agent Administrator</strong>.</li>
+<li>Connect Dynatrace so the agent can query your data.</li>
+<li>Paste the problem into a chat, or set up the Cloud SRE Agents community app (a preview when we used it). Its identity needs <strong>SRE Agent Standard User</strong>.</li>
+<li>Adapt <code>sre-agent/custom-instructions.md</code>.</li>
+</ol>
+<p>Check the evidence before you approve: the exact change, its timing, and what was ruled out. Results vary. In our tests it found the rule and matched it to the first failed call. It also declined to act on a change it judged deliberate, and paused when a read wasn't authorized. It saves knowledge between investigations, so a second run isn't a fresh test.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No agent spans</td>
+<td><code>ENABLE_INSTRUMENTATION</code>, the <code>.live.</code> endpoint, token scopes</td>
+</tr>
+<tr>
+<td>Spans but no metrics</td>
+<td>Delta temporality</td>
+</tr>
+<tr>
+<td>Pods can't get a token</td>
+<td>Service account annotation, pod label, federated credential</td>
+</tr>
+<tr>
+<td>No Dynatrace problem</td>
+<td>Traffic, thresholds, an older problem still open</td>
+</tr>
+<tr>
+<td>Calls succeed after <code>break</code></td>
+<td>Right NSG, current address</td>
+</tr>
+<tr>
+<td>SRE agent stops responding</td>
+<td>A pending authorization; set the chat filter <strong>Created by</strong> to all authors</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="clean-up">Clean up</h2>
+<pre><code class="language-bash">fault/fault.sh restore          # if the rule is still active
+kubectl delete namespace agent-demo
+az aks update -g &lt;aks-rg&gt; -n &lt;aks-name&gt; --detach-acr &lt;acr-name&gt;
+az group delete -n &lt;resource-group&gt;   # check what's in it first
+</code></pre>
+<p>Then revoke the Dynatrace token and remove the SRE agent's role on the NSG.</p>
+<h2 id="further-reading">Further reading</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-hosted-agent-telemetry?tabs=otlp-export">Configure hosted agent telemetry</a></li>
+<li><a href="https://docs.dynatrace.com/docs/ingest-from/opentelemetry/otlp-api">Dynatrace OTLP API</a></li>
+<li><a href="https://learn.microsoft.com/en-us/azure/sre-agent/run-modes">Azure SRE Agent run modes</a> and <a href="https://learn.microsoft.com/en-us/azure/sre-agent/permissions">permissions</a></li>
+<li><a href="https://github.com/microsoft-foundry/foundry-samples">Foundry samples</a></li>
+</ul></main></body>
+</html>

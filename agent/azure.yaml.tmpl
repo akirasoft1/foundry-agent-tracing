@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Modeled on microsoft-foundry/foundry-samples: samples/python/hosted-agents/agent-framework/responses/08-observability
+requiredVersions:
+  azd: '>=1.27.1'
+  extensions:
+    azure.ai.agents: '>=1.0.0'
+name: stock-advisor
+services:
+  ai-project:
+    host: azure.ai.project
+    endpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+    deployments:
+      - name: gpt-5-mini
+        model:
+          format: OpenAI
+          name: gpt-5-mini
+          version: '2025-08-07'
+        sku:
+          name: GlobalStandard
+          capacity: 100
+  stock-advisor:
+    host: azure.ai.agent
+    project: src/stock-advisor
+    language: python
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+    uses:
+      - ai-project
+    kind: hosted
+    name: stock-advisor
+    description: Stock Advisor, a stock-broker assistant.
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      PYTHONNOUSERSITE: "1"
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: gpt-5-mini
+      ENABLE_INSTRUMENTATION: 'true'
+      ENABLE_SENSITIVE_DATA: 'false'
+      # OTLP export to Dynatrace, per configure-hosted-agent-telemetry (OTLP tab)
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${DT_OTLP_ENDPOINT}
+      OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+      # Dynatrace accepts only delta metrics; the SDK default (cumulative) gets the whole batch rejected with 400
+      OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE: delta
+      # Docs show ${{connections...}}; azd envsubst rejects it ("unable to parse variable name"), so it is escaped as $${{...}}
+      OTEL_EXPORTER_OTLP_HEADERS: $${{connections.dt-otlp.credentials.otlp_headers}}
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
+infra:
+  provider: microsoft.foundry

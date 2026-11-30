@@ -1,0 +1,37 @@
+{
+  "failureRate": {
+    "enabled": true,
+    "detectionMode": "fixed",
+    "fixedDetection": {
+      "threshold": 10,
+      "sensitivity": "high",
+      "overAlertingProtection": {
+        "requestsPerMinute": 5,
+        "minutesAbnormalState": 3
+      }
+    }
+  },
+  "responseTime": {
+    "enabled": true,
+    "detectionMode": "fixed",
+    "fixedDetection": {
+      "sensitivity": "medium",
+      "responseTimeAll": {
+        "degradationMilliseconds": 25000
+      },
+      "responseTimeSlowest": {
+        "slowestDegradationMilliseconds": 36000
+      },
+      "overAlertingProtection": {
+        "requestsPerMinute": 5,
+        "minutesAbnormalState": 3
+      }
+    }
+  },
+  "loadDrops": {
+    "enabled": false
+  },
+  "loadSpikes": {
+    "enabled": false
+  }
+}
