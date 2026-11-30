@@ -1,6 +1,6 @@
 # Trace a Foundry agent, then break it
 
-Build a Microsoft Foundry hosted agent, trace it end to end in Dynatrace, block its network path on purpose, and investigate what changed. [View the slides](slides/).
+Build a Microsoft Foundry hosted agent, trace it end to end in Dynatrace, block its network path on purpose, and investigate what changed. Companion to the webinar [Achieve Zero-Ops with Dynatrace and Microsoft](https://www.dynatrace.com/resources/achieve-zero-ops-with-dynatrace-and-microsoft-20065084/). [View the slides](slides/).
 
 Parts 1 to 3 work without Azure SRE Agent. Use a disposable environment that you own: the fault blocks real traffic.
 

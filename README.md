@@ -1,6 +1,6 @@
 # Trace a Foundry agent in Dynatrace
 
-A Microsoft Foundry hosted agent that exports OpenTelemetry to Dynatrace, a Kubernetes service that calls it, and a reversible network fault to investigate.
+A Microsoft Foundry hosted agent that exports OpenTelemetry to Dynatrace, a Kubernetes service that calls it, and a reversible network fault to investigate. Companion to the webinar [Achieve Zero-Ops with Dynatrace and Microsoft](https://www.dynatrace.com/resources/achieve-zero-ops-with-dynatrace-and-microsoft-20065084/).
 
 **[Walkthrough](https://akirasoft1.github.io/foundry-agent-tracing/)** | **[Slides](https://akirasoft1.github.io/foundry-agent-tracing/slides/)**
 
