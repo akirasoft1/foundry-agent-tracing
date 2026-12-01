@@ -146,3 +146,7 @@ Then revoke the Dynatrace token and remove the SRE agent's role on the NSG.
 - [Dynatrace OTLP API](https://docs.dynatrace.com/docs/ingest-from/opentelemetry/otlp-api)
 - [Azure SRE Agent run modes](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) and [permissions](https://learn.microsoft.com/en-us/azure/sre-agent/permissions)
 - [Foundry samples](https://github.com/microsoft-foundry/foundry-samples)
+
+## License
+
+The code is available under the [Apache License 2.0](https://github.com/akirasoft1/foundry-agent-tracing/blob/main/LICENSE).

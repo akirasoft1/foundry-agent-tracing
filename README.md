@@ -31,3 +31,7 @@ Edit `site/`, not `docs/`.
 ```bash
 uv run --with markdown==3.10.2 site/build.py
 ```
+
+## License
+
+[Apache License 2.0](LICENSE)

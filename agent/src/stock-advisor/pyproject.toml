@@ -2,6 +2,7 @@
 name = "stock-advisor"
 version = "0.1.0"
 description = "Stock Advisor: Foundry hosted agent instrumented with OpenTelemetry for Dynatrace."
+license = "Apache-2.0"
 requires-python = ">=3.13"
 dependencies = [
     "agent-framework-foundry",
