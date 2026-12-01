@@ -1,13 +1,15 @@
-<section id="handoff" class="dark">
+<section id="handoff">
+<p class="eyebrow">DYNATRACE + AZURE SRE AGENT</p>
 <h2>Handing the problem to Azure SRE Agent</h2>
+<div class="divider"></div>
 <div class="row" style="align-items:center;gap:16px">
-<div class="card"><p class="num">1</p><h3>Problem opens</h3><p class="small">Dynatrace raises it on the caller</p></div>
-<x-connector style="width:72px;color:#5FD3C8;border-width:4px" head="end"></x-connector>
-<div class="card"><p class="num">2</p><h3>Workflow runs</h3><p class="small">The Cloud SRE Agents app sends it on</p></div>
-<x-connector style="width:72px;color:#5FD3C8;border-width:4px" head="end"></x-connector>
-<div class="card"><p class="num">3</p><h3>Agent investigates</h3><p class="small">Azure data plus Dynatrace queries</p></div>
-<x-connector style="width:72px;color:#5FD3C8;border-width:4px" head="end"></x-connector>
-<div class="card"><p class="num">4</p><h3>Person approves</h3><p class="small">Review mode: Azure changes wait for it</p></div>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">1</p><h3>Problem opens</h3><p class="small">Dynatrace raises it on the caller</p></div>
+<x-connector style="width:72px;color:#4FA8FF;border-width:4px" head="end"></x-connector>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">2</p><h3>Workflow runs</h3><p class="small">The Cloud SRE Agents app sends it on</p></div>
+<x-connector style="width:72px;color:#4FA8FF;border-width:4px" head="end"></x-connector>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">3</p><h3>Agent investigates</h3><p class="small">Azure data plus Dynatrace queries</p></div>
+<x-connector style="width:72px;color:#4FA8FF;border-width:4px" head="end"></x-connector>
+<div class="card pink" style="min-height:380px;box-sizing:border-box"><p class="num">4</p><h3>Person approves</h3><p class="small">Review mode: Azure changes wait for it</p></div>
 </div>
-<p class="gap">Our setup: read access across the subscription, scoped write roles including one on the node network, and custom instructions to propose a fix for approval.</p>
+<p class="note">Our setup: read access across the subscription, scoped write roles including one on the node network, and custom instructions to propose a fix for approval.</p>
 </section>

@@ -1,30 +1,28 @@
-body { font-family: 'Inter', Arial, sans-serif; }
-section { padding: 128px; background: #F6F7F4; color: #33415A; }
-section.alt { background: #E7ECEC; }
-section.dark { background: #101B2D; color: #C9D6DF; }
-section.accent { background: #0B5F5B; color: #E3F3F0; }
-h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #101B2D; }
-h1 { font-size: 104px; font-weight: 700; line-height: 1.05; }
-h2 { font-size: 60px; font-weight: 600; line-height: 1.1; margin-bottom: 56px; }
-h3 { font-size: 36px; font-weight: 600; line-height: 1.2; }
-.dark h1, .dark h2, .dark h3 { color: #F2F5F3; }
-.accent h1, .accent h2, .accent h3 { color: #F6F7F4; }
-p { font-size: 32px; line-height: 1.4; }
-.small { font-size: 26px; line-height: 1.4; }
-.eyebrow { font-size: 26px; font-weight: 600; color: #0B6E69; margin-bottom: 24px; }
-.dark .eyebrow { color: #5FD3C8; }
-.accent .eyebrow { color: #A9E6DD; }
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; }
+section { padding: 70px 90px 110px; background: radial-gradient(900px 420px at 100% 108%, rgba(218,47,241,.38), transparent 70%), radial-gradient(1100px 460px at 0% 110%, rgba(34,121,255,.40), transparent 70%), #030C16; color: #FFFFFF; counter-increment: page; }
+section::after { content: counter(page); position: absolute; left: 1796px; top: 1010px; width: 60px; font-size: 24px; line-height: 1.3; color: #FFFFFF; }
+h1, h2, h3 { font-family: 'Blinker', Arial, sans-serif; color: #FFFFFF; }
+h1 { font-size: 112px; font-weight: 600; line-height: 1.05; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin-bottom: 24px; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { font-size: 34px; line-height: 1.4; color: #FFFFFF; }
+p.small { font-size: 28px; line-height: 1.35; color: #DDE5FA; }
+p.note { font-size: 28px; line-height: 1.4; color: #B8C4E6; margin-top: 32px; }
+p.eyebrow { font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: 4px; color: #4FA8FF; margin-bottom: 18px; }
+p.tag { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: 2px; color: #4FA8FF; }
+.pink p.tag { color: #E36BFF; }
+.divider { width: 260px; height: 6px; background: linear-gradient(90deg, #33A0FF 0%, #A970FF 30%, #1966FF 60%, #DA2FF1 100%); margin-bottom: 44px; }
 .row { display: flex; gap: 32px; }
-.col { display: flex; flex-direction: column; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
 .grow { flex: 1; }
-.card { background: #FDFDFB; border: 2px solid #CBD5D8; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.dark .card { background: #1B2A42; border: 2px solid #324563; }
-.card.warn { border: 2px solid #B4530A; }
-.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 25px; line-height: 1.65; color: #E6EEF2; background: #101B2D; border-radius: 16px; padding: 40px; }
-.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 700; color: #0B6E69; width: 96px; }
-.dark .num { color: #5FD3C8; }
-.step { display: flex; gap: 24px; align-items: center; border-top: 2px solid #CBD5D8; padding: 20px 0; }
-.dark .step { border-top: 2px solid #324563; }
-.bar { border-radius: 8px; padding: 14px 20px; font-size: 26px; line-height: 1.25; color: #F6F7F4; }
-table { font-size: 28px; color: #33415A; }
-.gap { margin-top: 40px; }
+.card { background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.card.pink { border: 3px solid #DA2FF1; }
+.step { background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 24px; padding: 14px 36px; display: flex; gap: 28px; align-items: center; }
+.step.pink { border: 3px solid #DA2FF1; }
+p.num { font-family: 'Blinker', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: #4FA8FF; width: 80px; }
+.pink p.num { color: #E36BFF; }
+p.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 27px; line-height: 1.7; color: #DDE5FA; background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 28px; padding: 40px; margin-bottom: 32px; }
+p.bar { border-radius: 14px; padding: 16px 24px; font-size: 28px; line-height: 1.25; }
+table { font-size: 30px; color: #FFFFFF; }
+.step.tall { padding: 30px 36px; }
+.lift { margin-top: 32px; }

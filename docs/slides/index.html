@@ -2,48 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Achieve Zero-Ops with Dynatrace and Microsoft</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<title>Achieve Zero-Ops with Dynatrace and Microsoft</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap">
 <style>
-body { font-family: 'Inter', Arial, sans-serif; }
-section { padding: 128px; background: #F6F7F4; color: #33415A; }
-section.alt { background: #E7ECEC; }
-section.dark { background: #101B2D; color: #C9D6DF; }
-section.accent { background: #0B5F5B; color: #E3F3F0; }
-h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #101B2D; }
-h1 { font-size: 104px; font-weight: 700; line-height: 1.05; }
-h2 { font-size: 60px; font-weight: 600; line-height: 1.1; margin-bottom: 56px; }
-h3 { font-size: 36px; font-weight: 600; line-height: 1.2; }
-.dark h1, .dark h2, .dark h3 { color: #F2F5F3; }
-.accent h1, .accent h2, .accent h3 { color: #F6F7F4; }
-p { font-size: 32px; line-height: 1.4; }
-.small { font-size: 26px; line-height: 1.4; }
-.eyebrow { font-size: 26px; font-weight: 600; color: #0B6E69; margin-bottom: 24px; }
-.dark .eyebrow { color: #5FD3C8; }
-.accent .eyebrow { color: #A9E6DD; }
+body { font-family: 'IBM Plex Sans', Arial, sans-serif; }
+section { padding: 70px 90px 110px; background: radial-gradient(900px 420px at 100% 108%, rgba(218,47,241,.38), transparent 70%), radial-gradient(1100px 460px at 0% 110%, rgba(34,121,255,.40), transparent 70%), #030C16; color: #FFFFFF; counter-increment: page; }
+section::after { content: counter(page); position: absolute; left: 1796px; top: 1010px; width: 60px; font-size: 24px; line-height: 1.3; color: #FFFFFF; }
+h1, h2, h3 { font-family: 'Blinker', Arial, sans-serif; color: #FFFFFF; }
+h1 { font-size: 112px; font-weight: 600; line-height: 1.05; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; margin-bottom: 24px; }
+h3 { font-size: 40px; font-weight: 600; line-height: 1.15; }
+p { font-size: 34px; line-height: 1.4; color: #FFFFFF; }
+p.small { font-size: 28px; line-height: 1.35; color: #DDE5FA; }
+p.note { font-size: 28px; line-height: 1.4; color: #B8C4E6; margin-top: 32px; }
+p.eyebrow { font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: 4px; color: #4FA8FF; margin-bottom: 18px; }
+p.tag { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: 2px; color: #4FA8FF; }
+.pink p.tag { color: #E36BFF; }
+.divider { width: 260px; height: 6px; background: linear-gradient(90deg, #33A0FF 0%, #A970FF 30%, #1966FF 60%, #DA2FF1 100%); margin-bottom: 44px; }
 .row { display: flex; gap: 32px; }
-.col { display: flex; flex-direction: column; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 16px; }
 .grow { flex: 1; }
-.card { background: #FDFDFB; border: 2px solid #CBD5D8; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
-.dark .card { background: #1B2A42; border: 2px solid #324563; }
-.card.warn { border: 2px solid #B4530A; }
-.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 25px; line-height: 1.65; color: #E6EEF2; background: #101B2D; border-radius: 16px; padding: 40px; }
-.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 60px; font-weight: 700; color: #0B6E69; width: 96px; }
-.dark .num { color: #5FD3C8; }
-.step { display: flex; gap: 24px; align-items: center; border-top: 2px solid #CBD5D8; padding: 20px 0; }
-.dark .step { border-top: 2px solid #324563; }
-.bar { border-radius: 8px; padding: 14px 20px; font-size: 26px; line-height: 1.25; color: #F6F7F4; }
-table { font-size: 28px; color: #33415A; }
-.gap { margin-top: 40px; }
+.card { background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.card.pink { border: 3px solid #DA2FF1; }
+.step { background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 24px; padding: 14px 36px; display: flex; gap: 28px; align-items: center; }
+.step.pink { border: 3px solid #DA2FF1; }
+p.num { font-family: 'Blinker', Arial, sans-serif; font-size: 56px; font-weight: 600; line-height: 1.1; color: #4FA8FF; width: 80px; }
+.pink p.num { color: #E36BFF; }
+p.code { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 27px; line-height: 1.7; color: #DDE5FA; background: rgba(10, 26, 77, 0.6); border: 2px solid #4F7FE8; border-radius: 28px; padding: 40px; margin-bottom: 32px; }
+p.bar { border-radius: 14px; padding: 16px 24px; font-size: 28px; line-height: 1.25; }
+table { font-size: 30px; color: #FFFFFF; }
+.step.tall { padding: 30px 36px; }
+.lift { margin-top: 32px; }
 
 html, body { margin:0; height:100%; background:#0A1220; overflow:hidden; }
 #stage { position:absolute; left:50%; top:50%; width:1920px; height:1080px; transform-origin:0 0; }
 section { position:absolute; inset:0; box-sizing:border-box; overflow:hidden; display:none !important; }
 section.on { display:block !important; } section.on[style*="display:flex"] { display:flex !important; }
-p, h1, h3 { margin-top:0; margin-bottom:0; } h2 { margin-top:0; }
+p, h1, h2, h3 { margin-top:0; } h1, h3, p { margin-bottom:0; } p.eyebrow { margin-bottom:18px; } p.code { margin-bottom:32px; } p.note, p.lift { margin-top:32px; }
 .card, .bar, .code { box-sizing:border-box; }
-.arrow { font-size:64px; line-height:1; width:80px; text-align:center; flex:none; }
-table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px; border-bottom:2px solid #CBD5D8; } th { color:#101B2D; }
-.gap { margin-top:40px; } .eyebrow { margin-bottom:24px; }
+.arrow { font-size:60px; line-height:1; width:72px; text-align:center; flex:none; }
+table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px; border-bottom:2px solid #4A6FB0; }
+section { counter-reset:none; } section::after { content:none; }
 #nav { position:fixed; right:16px; bottom:12px; display:flex; gap:8px; align-items:center; color:#C9D6DF; font:16px system-ui; background:#101B2DCC; padding:4px 8px; border-radius:8px; }
 #nav button { font:inherit; min-width:44px; min-height:44px; background:none; color:inherit; border:0; cursor:pointer; }
 @media print { @page { size:1920px 1080px; margin:0; } html, body { overflow:visible; height:auto; } #nav { display:none; } #stage { position:static; transform:none !important; height:auto; } section { position:relative; height:1080px; display:block !important; break-after:page; print-color-adjust:exact; -webkit-print-color-adjust:exact; } section[style*="display:flex"] { display:flex !important; } }
@@ -51,59 +49,72 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 </head>
 <body>
 <main id="stage">
-<section id="cover" class="dark" style="display:flex;flex-direction:column;justify-content:space-between">
-<p class="eyebrow">Webinar walkthrough · December 2, 2026</p>
-<div class="col">
-<h1 style="width:1500px">Achieve Zero-Ops with Dynatrace and Microsoft</h1>
-<p style="width:1300px">From a failing Microsoft Foundry agent to an approved fix, with Dynatrace and Azure SRE Agent</p>
+<section id="cover">
+<div class="col" style="height:880px;justify-content:space-around">
+<div>
+<p class="eyebrow">WEBINAR WALKTHROUGH · DECEMBER 2, 2026</p>
+<h1 style="width:1500px;margin-bottom:36px">Achieve Zero-Ops with Dynatrace and Microsoft</h1>
+<p style="width:1700px">From a failing Microsoft Foundry agent to an approved fix, with Dynatrace and Azure SRE Agent</p>
 </div>
-<p class="small">Michael Villiger · Director of Technical Alliances, Dynatrace</p>
+<p>Michael Villiger · Director of Technical Alliances, Dynatrace</p>
+</div>
 </section>
 <section id="agenda">
+<p class="eyebrow">TODAY’S WALKTHROUGH</p>
 <h2>One incident, two ways to solve it</h2>
-<div class="col" style="gap:0">
-<div class="step"><p class="num">1</p><div class="grow"><h3>The application, when it’s healthy</h3><p class="small">One trace from the calling service into a Microsoft Foundry agent.</p></div></div>
-<div class="step"><p class="num">2</p><div class="grow"><h3>Traditional troubleshooting</h3><p class="small">Logs, pods, service health, network rules and the Activity Log.</p></div></div>
-<div class="step"><p class="num">3</p><div class="grow"><h3>The same incident with Dynatrace and Azure SRE Agent</h3><p class="small">Detection, investigation, and a fix that waits for approval.</p></div></div>
-<div class="step"><p class="num">4</p><div class="grow"><h3>What changed on the way toward Zero-Ops</h3><p class="small">We staged the incident. The troubleshooting is live.</p></div></div>
+<div class="divider"></div>
+<div class="col">
+<div class="step tall"><p class="num">1</p><div class="grow"><h3>The application, when it’s healthy</h3><p class="small">One trace from the calling service into a Microsoft Foundry agent.</p></div></div>
+<div class="step tall"><p class="num">2</p><div class="grow"><h3>Traditional troubleshooting</h3><p class="small">Logs, pods, service health, network rules and the Activity Log.</p></div></div>
+<div class="step pink tall"><p class="num">3</p><div class="grow"><h3>The same incident with Dynatrace and Azure SRE Agent</h3><p class="small">Detection, investigation, and a fix that waits for approval.</p></div></div>
+<div class="step tall"><p class="num">4</p><div class="grow"><h3>What changed on the way toward Zero-Ops</h3><p class="small">We staged the incident. The troubleshooting is live.</p></div></div>
 </div>
 </section>
-<section id="architecture" class="alt">
+<section id="architecture">
+<p class="eyebrow">THE APPLICATION</p>
 <h2>Two kinds of telemetry, one backend</h2>
+<div class="divider"></div>
 <div class="row" style="align-items:center;gap:16px">
-<div class="card"><p class="eyebrow" style="margin-bottom:0">AKS</p><h3>Calling service</h3><p class="small">Node.js, two replicas, plus a load generator</p></div>
-<p class="arrow" style="color:#0B6E69" aria-hidden="true">→</p>
-<div class="card"><p class="eyebrow" style="margin-bottom:0">Microsoft Foundry</p><h3>Hosted agent</h3><p class="small">Python, Microsoft Agent Framework, three tools</p></div>
-<p class="arrow" style="color:#0B6E69" aria-hidden="true">→</p>
-<div class="card"><p class="eyebrow" style="margin-bottom:0">Foundry model</p><h3>gpt-5-mini</h3><p class="small">Two or three calls per answer</p></div>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">AKS</p><h3>Calling service</h3><p class="small">Node.js, two replicas, plus a load generator</p></div>
+<p class="arrow" style="color:#4FA8FF" aria-hidden="true">❯</p>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">MICROSOFT FOUNDRY</p><h3>Hosted agent</h3><p class="small">Python, Microsoft Agent Framework, three tools</p></div>
+<p class="arrow" style="color:#4FA8FF" aria-hidden="true">❯</p>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">FOUNDRY MODEL</p><h3>gpt-5-mini</h3><p class="small">Two or three calls per answer</p></div>
 </div>
-<div class="row gap">
+<div class="row lift">
 <div class="card"><h3>OneAgent</h3><p class="small">Instruments the caller and sends W3C trace context with each request.</p></div>
 <div class="card"><h3>OTLP over HTTP</h3><p class="small">The agent exports traces, logs and metrics straight to Dynatrace.</p></div>
 </div>
-<p class="small gap">The agent’s tools return synthetic data, so nothing on screen is real customer information.</p>
+<p class="note">The agent’s tools return synthetic data, so nothing on screen is real customer information.</p>
 </section>
-<section id="one-trace" class="dark">
+<section id="one-trace">
+<p class="eyebrow">WHAT HEALTHY LOOKS LIKE</p>
 <h2>One request, one trace</h2>
+<div class="divider"></div>
 <div class="col" style="gap:16px">
-<p class="bar" style="background:#2F6F9F;width:1600px">POST /ask · calling service · OneAgent</p>
-<p class="bar" style="background:#3D6785;width:1500px;margin-left:60px">POST …/responses · outbound call to Foundry</p>
-<p class="bar" style="background:#0B6E69;width:1080px;margin-left:420px">invoke_agent · Foundry hosted agent · OTLP</p>
-<p class="bar" style="background:#7A5312;width:420px;margin-left:480px">chat gpt-5-mini</p>
-<p class="bar" style="background:#5E4A8C;width:330px;margin-left:910px">execute_tool get_quote</p>
-<p class="bar" style="background:#7A5312;width:260px;margin-left:1220px">chat gpt-5-mini</p>
+<p class="bar" style="background:#0051F5;width:1600px">POST /ask · calling service · OneAgent</p>
+<p class="bar" style="background:#2B4FB5;width:1500px;margin-left:60px">POST …/responses · outbound call to Foundry</p>
+<p class="bar" style="background:#5E28E5;width:1080px;margin-left:420px">invoke_agent · Foundry hosted agent · OTLP</p>
+<p class="bar" style="background:#8013C8;width:420px;margin-left:480px">chat gpt-5-mini</p>
+<p class="bar" style="background:#B000C8;width:390px;margin-left:910px">execute_tool get_quote</p>
+<p class="bar" style="background:#8013C8;width:260px;margin-left:1320px">chat gpt-5-mini</p>
 </div>
-<p class="gap">Trace context sent by the caller is continued inside the agent. The gap before invoke_agent is a Foundry step that isn’t exported.</p>
+<p class="note">Trace context sent by the caller is continued inside the agent. The gap before invoke_agent is a Foundry step that isn’t exported.</p>
 <p class="small">Illustrative layout, not to scale.</p>
 </section>
-<section id="incident" class="accent" style="display:flex;flex-direction:column;justify-content:center">
-<p class="eyebrow">Live incident · staged by us</p>
-<h1 style="width:1500px">The advisor stopped answering. Why?</h1>
-<p style="width:1300px;margin-top:40px">We changed something in this environment before the session. Nothing in the agent’s code was touched.</p>
+<section id="incident">
+<div style="margin-top:60px">
+<p class="eyebrow">LIVE INCIDENT · STAGED BY US</p>
+<h1 style="width:1600px;margin-bottom:36px">The advisor stopped answering. Why?</h1>
+<div class="divider"></div>
+<p style="width:1700px">We changed something in this environment before the session. Nothing in the agent’s code was touched.</p>
+</div>
 </section>
 <section id="manual">
+<p class="eyebrow">BY HAND</p>
 <h2>The traditional path</h2>
-<div class="col" style="gap:0">
+<div class="divider"></div>
+<div class="col">
 <div class="step"><p class="num">1</p><div class="grow"><h3>Read the caller’s logs</h3><p class="small">What error, and since when?</p></div></div>
 <div class="step"><p class="num">2</p><div class="grow"><h3>Check pods and deployments</h3><p class="small">Restarts, rollouts, events.</p></div></div>
 <div class="step"><p class="num">3</p><div class="grow"><h3>Check the service we depend on</h3><p class="small">Resource health and request volume.</p></div></div>
@@ -112,8 +123,10 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 </div>
 </section>
 <section id="dt-walk">
+<p class="eyebrow">WITH DYNATRACE</p>
 <h2>The same incident in Dynatrace</h2>
-<div class="col" style="gap:0">
+<div class="divider"></div>
+<div class="col">
 <div class="step"><p class="num">1</p><div class="grow"><h3>Open “Failure rate increase” on the caller</h3><p class="small">Impact, affected endpoint, start time.</p></div></div>
 <div class="step"><p class="num">2</p><div class="grow"><h3>Read the root cause Dynatrace names</h3><p class="small">Which entity, and how specific is it?</p></div></div>
 <div class="step"><p class="num">3</p><div class="grow"><h3>Open a failed request</h3><p class="small">How long did it wait, and what status came back?</p></div></div>
@@ -121,50 +134,60 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 <div class="step"><p class="num">5</p><div class="grow"><h3>Compare with what we found by hand</h3><p class="small">How much of that path did we skip?</p></div></div>
 </div>
 </section>
-<section id="dt-limits" class="alt">
+<section id="dt-limits">
+<p class="eyebrow">WITH DYNATRACE</p>
 <h2>What Dynatrace narrowed down</h2>
+<div class="divider"></div>
 <div class="row">
 <div class="card"><h3>Answered quickly</h3><p>Requests leave the caller and hang until they time out.</p><p>The agent never sees them.</p><p>The impact started at one clear moment.</p></div>
-<div class="card warn"><h3>Still needs Azure context</h3><p>What changed at that moment?</p><p>Who or what changed it?</p><p>What is the smallest safe fix?</p></div>
+<div class="card pink"><h3>Still needs Azure context</h3><p>What changed at that moment?</p><p>Who or what changed it?</p><p>What is the smallest safe fix?</p></div>
 </div>
-<p class="gap">The evidence for the rest is in Azure’s control plane: configuration and the Activity Log. Here the Activity Log also reaches Dynatrace, but the problem didn’t link to it.</p>
+<p class="note">The evidence for the rest is in Azure’s control plane: configuration and the Activity Log. Here the Activity Log also reaches Dynatrace, but the problem didn’t link to it.</p>
 </section>
-<section id="handoff" class="dark">
+<section id="handoff">
+<p class="eyebrow">DYNATRACE + AZURE SRE AGENT</p>
 <h2>Handing the problem to Azure SRE Agent</h2>
+<div class="divider"></div>
 <div class="row" style="align-items:center;gap:16px">
-<div class="card"><p class="num">1</p><h3>Problem opens</h3><p class="small">Dynatrace raises it on the caller</p></div>
-<p class="arrow" style="color:#5FD3C8" aria-hidden="true">→</p>
-<div class="card"><p class="num">2</p><h3>Workflow runs</h3><p class="small">The Cloud SRE Agents app sends it on</p></div>
-<p class="arrow" style="color:#5FD3C8" aria-hidden="true">→</p>
-<div class="card"><p class="num">3</p><h3>Agent investigates</h3><p class="small">Azure data plus Dynatrace queries</p></div>
-<p class="arrow" style="color:#5FD3C8" aria-hidden="true">→</p>
-<div class="card"><p class="num">4</p><h3>Person approves</h3><p class="small">Review mode: Azure changes wait for it</p></div>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">1</p><h3>Problem opens</h3><p class="small">Dynatrace raises it on the caller</p></div>
+<p class="arrow" style="color:#4FA8FF" aria-hidden="true">❯</p>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">2</p><h3>Workflow runs</h3><p class="small">The Cloud SRE Agents app sends it on</p></div>
+<p class="arrow" style="color:#4FA8FF" aria-hidden="true">❯</p>
+<div class="card" style="min-height:380px;box-sizing:border-box"><p class="num">3</p><h3>Agent investigates</h3><p class="small">Azure data plus Dynatrace queries</p></div>
+<p class="arrow" style="color:#4FA8FF" aria-hidden="true">❯</p>
+<div class="card pink" style="min-height:380px;box-sizing:border-box"><p class="num">4</p><h3>Person approves</h3><p class="small">Review mode: Azure changes wait for it</p></div>
 </div>
-<p class="gap">Our setup: read access across the subscription, scoped write roles including one on the node network, and custom instructions to propose a fix for approval.</p>
+<p class="note">Our setup: read access across the subscription, scoped write roles including one on the node network, and custom instructions to propose a fix for approval.</p>
 </section>
 <section id="sre-live">
+<p class="eyebrow">DYNATRACE + AZURE SRE AGENT</p>
 <h2>Azure SRE Agent on the same incident</h2>
-<div class="row">
-<div class="card"><h3>Is the evidence good?</h3><p class="small">A specific change, not a guess</p><p class="small">A time that matches the first failure</p><p class="small">Other causes ruled out</p></div>
-<div class="card"><h3>Is the fix safe?</h3><p class="small">The smallest change that works</p><p class="small">Easy to reverse</p><p class="small">Within the access we granted</p></div>
-<div class="card"><h3>Did it work?</h3><p class="small">Requests complete again</p><p class="small">Agent spans return</p><p class="small">Dynatrace closes the problems</p></div>
+<div class="divider"></div>
+<div class="row" style="margin-top:20px">
+<div class="card"><h3>Is the evidence good?</h3><p>A specific change, not a guess</p><p>A time that matches the first failure</p><p>Other causes ruled out</p></div>
+<div class="card"><h3>Is the fix safe?</h3><p>The smallest change that works</p><p>Easy to reverse</p><p>Within the access we granted</p></div>
+<div class="card"><h3>Did it work?</h3><p>Requests complete again</p><p>Agent spans return</p><p>Dynatrace closes the problems</p></div>
 </div>
-<p class="gap">Then a person decides. An agent’s answer is a proposal until someone checks it.</p>
+<p class="lift" style="font-size:40px">Then a person decides. An agent’s answer is a proposal until someone checks it.</p>
 </section>
-<section id="compare" class="alt">
+<section id="compare">
+<p class="eyebrow">ONE INCIDENT, TWO PATHS</p>
 <h2>What changed between the two paths</h2>
-<table style="width:1664px">
-<tr><th style="width:24%">Step</th><th style="width:38%">By hand</th><th style="width:38%">With Dynatrace and Azure SRE Agent</th></tr>
+<div class="divider"></div>
+<table style="width:1740px;font-size:36px">
+<tr><th style="width:24%">Step</th><th style="width:38%">By hand</th><th style="width:38%;color:#E36BFF">With Dynatrace and Azure SRE Agent</th></tr>
 <tr><td>Starting point</td><td>An error in a log</td><td>A problem with impact and start time</td></tr>
 <tr><td>Narrowing it down</td><td>Check each layer in turn</td><td>A trace shows how far requests got</td></tr>
 <tr><td>Finding the change</td><td>Know where to look in Azure</td><td>The agent checks configuration and history</td></tr>
 <tr><td>Fixing it</td><td>You write the command</td><td>You review a proposal</td></tr>
 <tr><td>Accountability</td><td>A person decides</td><td>A person decides</td></tr>
 </table>
-<p class="small gap">One rehearsed incident with a cause we already knew. It shows the difference in work; it isn’t a benchmark.</p>
+<p class="note">One rehearsed incident with a cause we already knew. It shows the difference in work; it isn’t a benchmark.</p>
 </section>
-<section id="limits" class="alt">
+<section id="limits">
+<p class="eyebrow">WHAT WE LEARNED</p>
 <h2>What to know before you build this</h2>
+<div class="divider"></div>
 <div class="row">
 <div class="card"><h3>Agent-level alerting</h3><p class="small">We saw only internal spans from the agent, so Dynatrace had no request metrics for it. Alert on the caller.</p></div>
 <div class="card"><h3>Thresholds</h3><p class="small">Fixed response-time thresholds were compared with the median per endpoint, not an overall average.</p></div>
@@ -174,30 +197,33 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 <div class="card"><h3>SRE agent memory</h3><p class="small">It learns from past investigations. That’s useful, but a rehearsal can shape the next answer.</p></div>
 </div>
 </section>
-<section id="recreate" class="dark" style="display:flex;flex-direction:column;justify-content:space-between">
-<div>
-<p class="eyebrow">Take it home</p>
-<h1>Recreate it yourself</h1>
-</div>
+<section id="recreate">
+<p class="eyebrow">TAKE IT HOME</p>
+<h1 style="margin-bottom:30px">Recreate it yourself</h1>
+<div class="divider"></div>
 <div class="row">
 <div class="card"><h3>Start with tracing</h3><p class="small">One agent, five settings, one caller</p></div>
 <div class="card"><h3>Then stage a fault</h3><p class="small">In a disposable environment you own</p></div>
 <div class="card"><h3>Then add the SRE agent</h3><p class="small">Review mode and narrow permissions</p></div>
 </div>
-<p>Guide: akirasoft1.github.io/foundry-agent-tracing</p>
+<p class="lift" style="font-size:40px">Guide and code: akirasoft1.github.io/foundry-agent-tracing</p>
 </section>
 <section id="telemetry">
+<p class="eyebrow">BACKUP</p>
 <h2>The telemetry setup fits on one slide</h2>
+<div class="divider"></div>
 <p class="code">ENABLE_INSTRUMENTATION: 'true'<br>OTEL_EXPORTER_OTLP_ENDPOINT: https://&lt;env-id&gt;.live.dynatrace.com/api/v2/otlp<br>OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf<br>OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE: delta<br>OTEL_EXPORTER_OTLP_HEADERS: $${{connections.dt-otlp.credentials.otlp_headers}}</p>
-<div class="row gap">
+<div class="row lift">
 <div class="card"><h3>Secret stays in Foundry</h3><p class="small">The header lives in a project connection and is resolved when the sandbox starts.</p></div>
 <div class="card"><h3>Three token scopes</h3><p class="small">openpipeline ingest for traces, logs and metrics.</p></div>
 <div class="card"><h3>No exporter code</h3><p class="small">It is all in azure.yaml. Deploy a new version to change it.</p></div>
 </div>
 </section>
 <section id="spans">
+<p class="eyebrow">BACKUP</p>
 <h2>What each span answers</h2>
-<table style="width:1664px">
+<div class="divider"></div>
+<table style="width:1740px">
 <tr><th style="width:28%">Span</th><th style="width:36%">Question it answers</th><th style="width:36%">Useful fields</th></tr>
 <tr><td>Caller request</td><td>Were users affected?</td><td>Failures, response time, status</td></tr>
 <tr><td>Outbound call</td><td>Did the request leave, and return?</td><td>Duration, server address</td></tr>
@@ -205,11 +231,13 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 <tr><td>chat</td><td>What did the model cost us?</td><td>Input, output and reasoning tokens</td></tr>
 <tr><td>execute_tool</td><td>Which tool was slow or failed?</td><td>Duration, exception</td></tr>
 </table>
-<p class="gap">A missing span is evidence too.</p>
+<p class="note">A missing span is evidence too.</p>
 </section>
-<section id="docs-gaps" class="alt">
+<section id="docs-gaps">
+<p class="eyebrow">BACKUP</p>
 <h2>Five things we found while building it</h2>
-<table style="width:1664px">
+<div class="divider"></div>
+<table style="width:1740px">
 <tr><th style="width:40%">What happened</th><th style="width:60%">What to do</th></tr>
 <tr><td>Agent spans didn’t appear</td><td>Set ENABLE_INSTRUMENTATION to true</td></tr>
 <tr><td>azd rejected the documented secret placeholder</td><td>Escape it as $${{…}}</td></tr>
@@ -217,7 +245,7 @@ table { border-collapse:collapse; } th, td { text-align:left; padding:16px 20px;
 <tr><td>A failed agent run returned HTTP 200</td><td>Check the status field in the response body</td></tr>
 <tr><td>Prompt text was exported with sensitive data off</td><td>Keep real data out of prompts until you’ve tested it</td></tr>
 </table>
-<p class="small gap">Observed in November 2026 with azd 1.37.3 and Foundry agents extension 1.1.0. Versions move quickly, so retest.</p>
+<p class="note">Observed in November 2026 with azd 1.37.3 and Foundry agents extension 1.1.0. Versions move quickly, so retest.</p>
 </section>
 </main>
 <div id="nav"><button id="prev" aria-label="Previous slide">←</button><span id="n" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button></div>

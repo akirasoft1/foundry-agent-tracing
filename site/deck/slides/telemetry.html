@@ -1,7 +1,9 @@
 <section id="telemetry">
+<p class="eyebrow">BACKUP</p>
 <h2>The telemetry setup fits on one slide</h2>
+<div class="divider"></div>
 <p class="code">ENABLE_INSTRUMENTATION: 'true'<br>OTEL_EXPORTER_OTLP_ENDPOINT: https://&lt;env-id&gt;.live.dynatrace.com/api/v2/otlp<br>OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf<br>OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE: delta<br>OTEL_EXPORTER_OTLP_HEADERS: $${{connections.dt-otlp.credentials.otlp_headers}}</p>
-<div class="row gap">
+<div class="row lift">
 <div class="card"><h3>Secret stays in Foundry</h3><p class="small">The header lives in a project connection and is resolved when the sandbox starts.</p></div>
 <div class="card"><h3>Three token scopes</h3><p class="small">openpipeline ingest for traces, logs and metrics.</p></div>
 <div class="card"><h3>No exporter code</h3><p class="small">It is all in azure.yaml. Deploy a new version to change it.</p></div>

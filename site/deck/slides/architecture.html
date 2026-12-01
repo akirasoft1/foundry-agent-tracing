@@ -1,15 +1,17 @@
-<section id="architecture" class="alt">
+<section id="architecture">
+<p class="eyebrow">THE APPLICATION</p>
 <h2>Two kinds of telemetry, one backend</h2>
+<div class="divider"></div>
 <div class="row" style="align-items:center;gap:16px">
-<div class="card"><p class="eyebrow" style="margin-bottom:0">AKS</p><h3>Calling service</h3><p class="small">Node.js, two replicas, plus a load generator</p></div>
-<x-connector style="width:96px;color:#0B6E69;border-width:4px" head="end"></x-connector>
-<div class="card"><p class="eyebrow" style="margin-bottom:0">Microsoft Foundry</p><h3>Hosted agent</h3><p class="small">Python, Microsoft Agent Framework, three tools</p></div>
-<x-connector style="width:96px;color:#0B6E69;border-width:4px" head="end"></x-connector>
-<div class="card"><p class="eyebrow" style="margin-bottom:0">Foundry model</p><h3>gpt-5-mini</h3><p class="small">Two or three calls per answer</p></div>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">AKS</p><h3>Calling service</h3><p class="small">Node.js, two replicas, plus a load generator</p></div>
+<x-connector style="width:96px;color:#4FA8FF;border-width:4px" head="end"></x-connector>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">MICROSOFT FOUNDRY</p><h3>Hosted agent</h3><p class="small">Python, Microsoft Agent Framework, three tools</p></div>
+<x-connector style="width:96px;color:#4FA8FF;border-width:4px" head="end"></x-connector>
+<div class="card" style="min-height:270px;box-sizing:border-box"><p class="tag">FOUNDRY MODEL</p><h3>gpt-5-mini</h3><p class="small">Two or three calls per answer</p></div>
 </div>
-<div class="row gap">
+<div class="row lift">
 <div class="card"><h3>OneAgent</h3><p class="small">Instruments the caller and sends W3C trace context with each request.</p></div>
 <div class="card"><h3>OTLP over HTTP</h3><p class="small">The agent exports traces, logs and metrics straight to Dynatrace.</p></div>
 </div>
-<p class="small gap">The agent’s tools return synthetic data, so nothing on screen is real customer information.</p>
+<p class="note">The agent’s tools return synthetic data, so nothing on screen is real customer information.</p>
 </section>

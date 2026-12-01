@@ -25,7 +25,7 @@ for sid in deck["order"]:
         if not draft:
             sys.exit(1)
     s = re.sub(r'<x-connector style="[^"]*?color:(#[0-9A-Fa-f]{6})[^"]*"[^>]*></x-connector>',
-               r'<p class="arrow" style="color:\1" aria-hidden="true">→</p>', s)
+               r'<p class="arrow" style="color:\1" aria-hidden="true">❯</p>', s)
     if "<x-" in s:
         sys.exit(f"{sid}: element the player does not support")
     slides.append(s.strip())
