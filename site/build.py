@@ -35,10 +35,13 @@ fonts = "".join(f'<link rel="stylesheet" href="{html.escape(f["href"])}">' for f
     (SITE / "slides.template.html").read_text()
     .replace("%%TITLE%%", html.escape(deck["title"])).replace("%%FONTS%%", fonts)
     .replace("%%CSS%%", (SITE / "deck/deck.css").read_text()).replace("%%SLIDES%%", "\n".join(slides)))
-md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2"}})
+md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"], extension_configs={"toc": {"toc_depth": "2-2"}})
 body = md.convert((SITE / "walkthrough.md").read_text())
 body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+# the title and first paragraph go in the page header
+title, intro, body = re.match(r"\s*(<h1.*?</h1>)\s*(<p>.*?</p>)(.*)", body, re.S).groups()
 (DOCS / "index.html").write_text(
-    (SITE / "page.template.html").read_text().replace("%%TOC%%", md.toc).replace("%%BODY%%", body))
+    (SITE / "page.template.html").read_text().replace("%%TOC%%", md.toc).replace("%%TITLE%%", title)
+    .replace("%%INTRO%%", intro).replace("%%BODY%%", body))
 (DOCS / ".nojekyll").write_text("")
 print(f"built {len(slides)} slides and the walkthrough")
